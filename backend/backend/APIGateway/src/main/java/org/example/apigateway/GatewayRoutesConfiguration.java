@@ -4,25 +4,45 @@ import org.springframework.cloud.gateway.route.RouteLocator;
 import org.springframework.cloud.gateway.route.builder.RouteLocatorBuilder;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Profile;
 
 @Configuration
+@Profile("!gateway-static")
 public class GatewayRoutesConfiguration {
 
     @Bean
     public RouteLocator gatewayRoutes(RouteLocatorBuilder builder) {
         return builder.routes()
+                .route("CANDIDAT-OPENAPI", route -> route
+                        .order(-30)
+                        .path("/candidat/v3/api-docs", "/candidat/v3/api-docs/**")
+                        .uri("lb://candidat"))
+                .route("JOB-OPENAPI", route -> route
+                        .order(-30)
+                        .path("/jobs/v3/api-docs", "/jobs/v3/api-docs/**")
+                        .filters(filters -> filters.rewritePath("/jobs(?<remaining>/?.*)", "${remaining}"))
+                        .uri("lb://job"))
+                .route("CANDIDAT-API", route -> route
+                        .order(-20)
+                        .path("/candidat/api/candidates", "/candidat/api/candidates/**",
+                                "/candidat/api/candidats", "/candidat/api/candidats/**")
+                        .uri("lb://candidat"))
+                .route("JOB-API", route -> route
+                        .order(-20)
+                        .path("/api/jobs", "/api/jobs/**")
+                        .uri("lb://job"))
                 .route("CANDIDAT", route -> route
                         .path("/candidat", "/candidat/**")
                         .filters(filters -> filters.rewritePath(
                                 "/candidat(?<remaining>/?.*)",
                                 "/candidat/api/candidats${remaining}"))
-                        .uri("http://localhost:8081"))
+                        .uri("lb://candidat"))
                 .route("JOB", route -> route
                         .path("/jobs", "/jobs/**")
                         .filters(filters -> filters.rewritePath(
                                 "/jobs(?<remaining>/?.*)",
                                 "/api/jobs${remaining}"))
-                        .uri("http://localhost:8082"))
+                        .uri("lb://job"))
                 .build();
     }
 }
