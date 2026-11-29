@@ -7,7 +7,7 @@
 <img width="1917" height="942" alt="Capture d&#39;écran 2026-11-27 231754" src="https://github.com/user-attachments/assets/2040f144-f3cb-4534-9e0d-2cfca431a9c6" />
 <img width="1917" height="1020" alt="Capture d&#39;écran 2026-11-27 231746" src="https://github.com/user-attachments/assets/13a6bb9a-a866-4f3f-b77c-0d6b9ff11eb6" />
 <img width="1917" height="1010" alt="Capture d&#39;écran 2026-11-27 231426" src="https://github.com/user-attachments/assets/ae308396-1ec2-4121-97d6-5536cdb2e680" />
-<img width="1917" height="1011" alt="Capture d&#39;écran 2026-11-27 231358" src="https://github.com/user-attachments/assets/d608e97f-9a96-46a2-9116-494e630c28d6" />
+
 <img width="1917" height="1005" alt="Capture d&#39;écran 2026-11-27 231154" src="https://github.com/user-attachments/assets/2234ea58-cb41-4a60-b3ea-f55bc6b36db9" />
 <img width="1917" height="1015" alt="Capture d&#39;écran 2026-11-27 231122" src="https://github.com/user-attachments/assets/9ae13627-38d0-4b5c-a44c-f7b625f975d0" />
 
