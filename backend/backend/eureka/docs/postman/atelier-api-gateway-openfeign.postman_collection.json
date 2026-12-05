@@ -1,0 +1,60 @@
+{
+  "info": {
+    "_postman_id": "0ab96c6a-90d4-4d62-920b-046b6eaa2c1d",
+    "name": "Atelier API Gateway et OpenFeign",
+    "description": "Requêtes de vérification des services Job et Candidat à travers la Gateway. Les appels Candidat vers Job passent par OpenFeign avec découverte Eureka.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "gatewayUrl", "value": "http://localhost:9000" },
+    { "key": "candidateId", "value": "1" },
+    { "key": "jobId", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "Job",
+      "item": [
+        {
+          "name": "Lister les offres via Gateway",
+          "request": { "method": "GET", "header": [], "url": "{{gatewayUrl}}/jobs" },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('HTTP 200', function () { pm.response.to.have.status(200); });", "const jobs = pm.response.json();", "if (Array.isArray(jobs) && jobs.length > 0 && jobs[0].id) pm.collectionVariables.set('jobId', String(jobs[0].id));"] } }]
+        },
+        {
+          "name": "Vérifier une offre via Gateway",
+          "request": { "method": "GET", "header": [], "url": "{{gatewayUrl}}/jobs/{{jobId}}" },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('HTTP 200 si jobId existe', function () { pm.response.to.have.status(200); });"] } }]
+        }
+      ]
+    },
+    {
+      "name": "Candidat et OpenFeign",
+      "item": [
+        {
+          "name": "Créer un candidat via Gateway",
+          "request": { "method": "POST", "header": [], "url": "{{gatewayUrl}}/candidat" },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('HTTP 201', function () { pm.response.to.have.status(201); });", "const candidate = pm.response.json();", "if (candidate.id) pm.collectionVariables.set('candidateId', String(candidate.id));"] } }]
+        },
+        {
+          "name": "Lister les offres depuis Candidat avec OpenFeign",
+          "request": { "method": "GET", "header": [], "url": "{{gatewayUrl}}/candidat/jobs" },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('HTTP 200', function () { pm.response.to.have.status(200); });", "const jobs = pm.response.json();", "if (Array.isArray(jobs) && jobs.length > 0 && jobs[0].id) pm.collectionVariables.set('jobId', String(jobs[0].id));"] } }]
+        },
+        {
+          "name": "Consulter une offre depuis Candidat avec OpenFeign",
+          "request": { "method": "GET", "header": [], "url": "{{gatewayUrl}}/candidat/jobs/{{jobId}}" },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('HTTP 200 si jobId existe', function () { pm.response.to.have.status(200); });"] } }]
+        },
+        {
+          "name": "Ajouter une offre aux favoris",
+          "request": { "method": "POST", "header": [], "url": "{{gatewayUrl}}/candidat/api/candidates/{{candidateId}}/favorite-jobs/{{jobId}}" },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('HTTP 200', function () { pm.response.to.have.status(200); });"] } }]
+        },
+        {
+          "name": "Relire les favoris via OpenFeign",
+          "request": { "method": "GET", "header": [], "url": "{{gatewayUrl}}/candidat/api/candidates/{{candidateId}}/favorite-jobs" },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('HTTP 200', function () { pm.response.to.have.status(200); });"] } }]
+        }
+      ]
+    }
+  ]
+}

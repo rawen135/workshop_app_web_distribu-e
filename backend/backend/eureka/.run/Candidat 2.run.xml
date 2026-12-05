@@ -1,0 +1,11 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="Candidat 2" type="Application" factoryName="Application">
+    <option name="MAIN_CLASS_NAME" value="org.example.candidat.CandidatApplication" />
+    <module name="candidat" />
+    <option name="PROGRAM_PARAMETERS" value="--server.port=8083" />
+    <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/codeSource_correctionProsit/backend/backend/eureka/candidat" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>
